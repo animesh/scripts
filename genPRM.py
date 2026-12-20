@@ -75,8 +75,8 @@ def main(msms_path, scans_path, out_path, pep_thresh, top_n, min_score):
     rt_scans_col = next((c for c in ['Precursor retention time', 'Retention time', 'Retention time [min]'] if c in scans.columns), None)
     print(f"RT columns → msms: {rt_msms_col}  |  scans: {rt_scans_col}")
 
-    msms = msms[msms['Reverse'].isna()     | (msms['Reverse']     != '+')]
-    msms = msms[msms['Contaminant'].isna() | (msms['Contaminant'] != '+')]
+    msms = msms[msms['Decoy'].isna()     | (msms['Decoy']     != '+')]
+    msms = msms[msms['Potential contaminant'].isna() | (msms['Potential contaminant'] != '+')]
     msms = msms[(msms['PEP'] <= pep_thresh) & (msms['Score'] >= min_score)]
     msms = msms[msms['Sequence'].notna() & (msms['Sequence'] != '')]
     print(f"After filtering: {len(msms):,} PSMs")
